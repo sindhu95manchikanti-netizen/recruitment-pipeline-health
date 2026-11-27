@@ -1,5 +1,7 @@
 # Recruitment Pipeline Health
 
+[![Validate recruitment analytics](https://github.com/sindhu95manchikanti-netizen/recruitment-pipeline-health/actions/workflows/validate.yml/badge.svg)](https://github.com/sindhu95manchikanti-netizen/recruitment-pipeline-health/actions/workflows/validate.yml)
+
 **A reproducible analyst portfolio combining Python, SQL, Power BI source files, data-quality controls and business analysis.**
 
 Prepared for Sindhu Manchikanti with AI assistance. All data is synthetic. This project is independent of Randstad, Google, Amazon and any other employer.
@@ -14,7 +16,7 @@ A recruitment operations team needs to understand where applications wait, which
 - 80 vacancies, five sources and **4,678 stage events**.
 - 567 hires; snapshot application-to-hire rate **23.63%**.
 - Mean application-to-hire time among hires: **20.02 calendar days**.
-- 12 analytical SQL exports; 17 automated business/data tests passed in the supplied run.
+- 12 analytical SQL exports; 17 automated business/data tests passed locally and in GitHub Actions.
 
 See [findings](docs/findings.md) for caveats and [validation status](docs/validation_status.md) for the exact scope of verification.
 
