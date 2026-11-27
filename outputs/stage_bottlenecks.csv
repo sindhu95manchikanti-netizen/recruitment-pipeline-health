@@ -1,0 +1,4 @@
+stage,stage_order,entered,completed,pending,avg_completed_days,closed_breach_pct,pending_overdue
+Screening,1,2400,2265,135,4.46,37.09,135
+Interview,2,1503,1426,77,11.27,56.8,77
+Offer,3,775,722,53,4.45,37.95,53

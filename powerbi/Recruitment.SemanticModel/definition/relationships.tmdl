@@ -1,0 +1,15 @@
+relationship apps_vacancies
+	fromColumn: Applications.vacancy_id
+	toColumn: Vacancies.vacancy_id
+	crossFilteringBehavior: oneDirection
+
+relationship apps_sources
+	fromColumn: Applications.source_id
+	toColumn: Sources.source_id
+	crossFilteringBehavior: oneDirection
+
+relationship stages_apps
+	fromColumn: Stages.application_id
+	toColumn: Applications.application_id
+	crossFilteringBehavior: oneDirection
+

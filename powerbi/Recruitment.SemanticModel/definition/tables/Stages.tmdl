@@ -1,0 +1,71 @@
+table Stages
+
+	column event_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column application_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: application_id
+
+	column stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: stage
+
+	column stage_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: stage_order
+
+	column start_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: start_date
+		formatString: dd mmm yyyy
+
+	column end_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: end_date
+		formatString: dd mmm yyyy
+
+	column elapsed_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: elapsed_days
+
+	column target_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: target_days
+
+	column outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column is_closed
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_closed
+
+	column is_breached
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_breached
+
+	annotation PBI_ResultType = Table
+
+	partition Stages = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(RootFolder & "/stages.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Types = Table.TransformColumnTypes(Nulls, {{"event_id", type text}, {"application_id", type text}, {"stage", type text}, {"stage_order", Int64.Type}, {"start_date", type date}, {"end_date", type date}, {"elapsed_days", Int64.Type}, {"target_days", Int64.Type}, {"outcome", type text}, {"is_closed", Int64.Type}, {"is_breached", Int64.Type}}, "en-GB")
+			in
+			    Types

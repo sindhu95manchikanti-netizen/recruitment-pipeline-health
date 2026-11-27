@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "stage_quality",
+  "position": {
+    "x": 20,
+    "y": 360,
+    "z": 0,
+    "width": 1230,
+    "height": 320,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stages"
+                    }
+                  },
+                  "Property": "stage"
+                }
+              },
+              "queryRef": "Stages.stage",
+              "nativeQueryRef": "stage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Applications"
+                    }
+                  },
+                  "Property": "Stage Entrants"
+                }
+              },
+              "queryRef": "Applications.Stage Entrants",
+              "nativeQueryRef": "Stage Entrants"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Applications"
+                    }
+                  },
+                  "Property": "Completed Stages"
+                }
+              },
+              "queryRef": "Applications.Completed Stages",
+              "nativeQueryRef": "Completed Stages"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Applications"
+                    }
+                  },
+                  "Property": "Mean Completed Stage Days"
+                }
+              },
+              "queryRef": "Applications.Mean Completed Stage Days",
+              "nativeQueryRef": "Mean Completed Stage Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Applications"
+                    }
+                  },
+                  "Property": "Closed Stage Breach Rate"
+                }
+              },
+              "queryRef": "Applications.Closed Stage Breach Rate",
+              "nativeQueryRef": "Closed Stage Breach Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Applications"
+                    }
+                  },
+                  "Property": "Pending Overdue"
+                }
+              },
+              "queryRef": "Applications.Pending Overdue",
+              "nativeQueryRef": "Pending Overdue"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stage duration and SLA detail'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

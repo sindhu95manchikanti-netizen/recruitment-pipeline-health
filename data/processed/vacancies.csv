@@ -1,0 +1,81 @@
+vacancy_id,department,role_title,location,opened_date
+V001,Engineering,IT Support Analyst,Belfast,2026-03-13
+V002,Finance,Finance Assistant,Newtownabbey,2026-02-01
+V003,HR,Recruitment Coordinator,Manchester,2026-05-09
+V004,Operations,Operations Administrator,Leeds,2026-05-03
+V005,Engineering,IT Support Analyst,Belfast,2026-05-25
+V006,Finance,Finance Assistant,Newtownabbey,2026-02-16
+V007,HR,Recruitment Coordinator,Manchester,2026-04-29
+V008,Operations,Operations Administrator,Leeds,2026-03-18
+V009,Engineering,IT Support Analyst,Belfast,2026-05-31
+V010,Finance,Finance Assistant,Newtownabbey,2026-01-19
+V011,HR,Recruitment Coordinator,Manchester,2026-05-05
+V012,Operations,Operations Administrator,Leeds,2026-04-14
+V013,Engineering,IT Support Analyst,Belfast,2026-05-13
+V014,Finance,Finance Assistant,Newtownabbey,2026-05-09
+V015,HR,Recruitment Coordinator,Manchester,2026-02-21
+V016,Operations,Operations Administrator,Leeds,2026-04-26
+V017,Engineering,IT Support Analyst,Belfast,2026-01-29
+V018,Finance,Finance Assistant,Newtownabbey,2026-01-06
+V019,HR,Recruitment Coordinator,Manchester,2026-03-07
+V020,Operations,Operations Administrator,Leeds,2026-04-16
+V021,Engineering,IT Support Analyst,Belfast,2026-07-19
+V022,Finance,Finance Assistant,Newtownabbey,2026-08-07
+V023,HR,Recruitment Coordinator,Manchester,2026-01-07
+V024,Operations,Operations Administrator,Leeds,2026-04-17
+V025,Engineering,IT Support Analyst,Belfast,2026-04-01
+V026,Finance,Finance Assistant,Newtownabbey,2026-05-23
+V027,HR,Recruitment Coordinator,Manchester,2026-04-19
+V028,Operations,Operations Administrator,Leeds,2026-05-08
+V029,Engineering,IT Support Analyst,Belfast,2026-05-22
+V030,Finance,Finance Assistant,Newtownabbey,2026-04-21
+V031,HR,Recruitment Coordinator,Manchester,2026-02-16
+V032,Operations,Operations Administrator,Leeds,2026-08-07
+V033,Engineering,IT Support Analyst,Belfast,2026-01-15
+V034,Finance,Finance Assistant,Newtownabbey,2026-08-28
+V035,HR,Recruitment Coordinator,Manchester,2026-03-09
+V036,Operations,Operations Administrator,Leeds,2026-05-26
+V037,Engineering,IT Support Analyst,Belfast,2026-06-02
+V038,Finance,Finance Assistant,Newtownabbey,2026-02-21
+V039,HR,Recruitment Coordinator,Manchester,2026-07-21
+V040,Operations,Operations Administrator,Leeds,2026-08-13
+V041,Engineering,IT Support Analyst,Belfast,2026-07-02
+V042,Finance,Finance Assistant,Newtownabbey,2026-08-08
+V043,HR,Recruitment Coordinator,Manchester,2026-01-24
+V044,Operations,Operations Administrator,Leeds,2026-04-29
+V045,Engineering,IT Support Analyst,Belfast,2026-07-03
+V046,Finance,Finance Assistant,Newtownabbey,2026-07-24
+V047,HR,Recruitment Coordinator,Manchester,2026-03-31
+V048,Operations,Operations Administrator,Leeds,2026-08-15
+V049,Engineering,IT Support Analyst,Belfast,2026-03-17
+V050,Finance,Finance Assistant,Newtownabbey,2026-09-01
+V051,HR,Recruitment Coordinator,Manchester,2026-02-03
+V052,Operations,Operations Administrator,Leeds,2026-02-28
+V053,Engineering,IT Support Analyst,Belfast,2026-01-07
+V054,Finance,Finance Assistant,Newtownabbey,2026-02-25
+V055,HR,Recruitment Coordinator,Manchester,2026-08-11
+V056,Operations,Operations Administrator,Leeds,2026-07-25
+V057,Engineering,IT Support Analyst,Belfast,2026-07-25
+V058,Finance,Finance Assistant,Newtownabbey,2026-03-11
+V059,HR,Recruitment Coordinator,Manchester,2026-08-26
+V060,Operations,Operations Administrator,Leeds,2026-03-12
+V061,Engineering,IT Support Analyst,Belfast,2026-07-01
+V062,Finance,Finance Assistant,Newtownabbey,2026-01-13
+V063,HR,Recruitment Coordinator,Manchester,2026-08-26
+V064,Operations,Operations Administrator,Leeds,2026-07-15
+V065,Engineering,IT Support Analyst,Belfast,2026-08-07
+V066,Finance,Finance Assistant,Newtownabbey,2026-03-02
+V067,HR,Recruitment Coordinator,Manchester,2026-05-10
+V068,Operations,Operations Administrator,Leeds,2026-02-13
+V069,Engineering,IT Support Analyst,Belfast,2026-08-21
+V070,Finance,Finance Assistant,Newtownabbey,2026-06-07
+V071,HR,Recruitment Coordinator,Manchester,2026-04-21
+V072,Operations,Operations Administrator,Leeds,2026-01-22
+V073,Engineering,IT Support Analyst,Belfast,2026-01-22
+V074,Finance,Finance Assistant,Newtownabbey,2026-07-20
+V075,HR,Recruitment Coordinator,Manchester,2026-06-23
+V076,Operations,Operations Administrator,Leeds,2026-01-21
+V077,Engineering,IT Support Analyst,Belfast,2026-06-16
+V078,Finance,Finance Assistant,Newtownabbey,2026-02-18
+V079,HR,Recruitment Coordinator,Manchester,2026-02-03
+V080,Operations,Operations Administrator,Leeds,2026-05-23

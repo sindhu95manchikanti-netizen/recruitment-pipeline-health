@@ -1,0 +1,38 @@
+table Vacancies
+
+	column vacancy_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vacancy_id
+
+	column department
+		dataType: string
+		summarizeBy: none
+		sourceColumn: department
+
+	column role_title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: role_title
+
+	column location
+		dataType: string
+		summarizeBy: none
+		sourceColumn: location
+
+	column opened_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: opened_date
+		formatString: dd mmm yyyy
+
+	partition Vacancies = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(RootFolder & "/vacancies.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Types = Table.TransformColumnTypes(Nulls, {{"vacancy_id", type text}, {"department", type text}, {"role_title", type text}, {"location", type text}, {"opened_date", type date}}, "en-GB")
+			in
+			    Types

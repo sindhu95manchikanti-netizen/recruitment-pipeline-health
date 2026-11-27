@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "scenario1",
+  "position": {
+    "x": 640,
+    "y": 20,
+    "z": 0,
+    "width": 280,
+    "height": 180,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Applications"
+                    }
+                  },
+                  "Property": "Scenario Mean Days to Hire"
+                }
+              },
+              "queryRef": "Applications.Scenario Mean Days to Hire",
+              "nativeQueryRef": "Scenario Mean Days to Hire"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scenario Mean Days to Hire'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

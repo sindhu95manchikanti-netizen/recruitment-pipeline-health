@@ -1,0 +1,22 @@
+table Sources
+
+	column source_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_id
+
+	column source_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_name
+
+	partition Sources = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(RootFolder & "/sources.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Types = Table.TransformColumnTypes(Nulls, {{"source_id", type text}, {"source_name", type text}}, "en-GB")
+			in
+			    Types

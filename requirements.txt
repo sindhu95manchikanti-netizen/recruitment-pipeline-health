@@ -1,0 +1,3 @@
+# Core pipeline, SQL, tests and browser dashboard use only Python's standard library.
+# Optional authoring notebooks: jupyterlab
+# Power BI Desktop is installed separately from Microsoft.

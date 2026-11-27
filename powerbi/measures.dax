@@ -1,0 +1,52 @@
+-- Applications
+Applications = COUNTROWS(Applications)
+
+-- Hires
+Hires = CALCULATE(COUNTROWS(Applications), Applications[status] = "Hired")
+
+-- Hire Rate
+Hire Rate = DIVIDE([Hires], [Applications])
+
+-- Active Applications
+Active Applications = CALCULATE(COUNTROWS(Applications), Applications[status] = "Active")
+
+-- Mean Days to Hire
+Mean Days to Hire = AVERAGE(Applications[days_to_hire])
+
+-- Median Days to Hire
+Median Days to Hire = MEDIAN(Applications[days_to_hire])
+
+-- Sourcing Cost per Hire
+Sourcing Cost per Hire = DIVIDE(SUM(Applications[sourcing_cost_gbp]), [Hires])
+
+-- Stage Entrants
+Stage Entrants = COUNTROWS(Stages)
+
+-- Completed Stages
+Completed Stages = CALCULATE(COUNTROWS(Stages), Stages[is_closed] = 1)
+
+-- Mean Completed Stage Days
+Mean Completed Stage Days = CALCULATE(AVERAGE(Stages[elapsed_days]), Stages[is_closed] = 1)
+
+-- Closed Stage Breach Rate
+Closed Stage Breach Rate = DIVIDE(CALCULATE(COUNTROWS(Stages), Stages[is_closed] = 1, Stages[is_breached] = 1), [Completed Stages])
+
+-- Pending Overdue
+Pending Overdue = CALCULATE(COUNTROWS(Stages), Stages[is_closed] = 0, Stages[is_breached] = 1)
+
+-- Quarantined Rows
+Quarantined Rows = COUNTROWS(Quality)
+
+-- Selected Days Removed
+Selected Days Removed = SELECTEDVALUE(Scenario[days_removed], 3)
+
+-- Scenario Mean Days to Hire
+Scenario Mean Days to Hire = VAR DaysRemoved = [Selected Days Removed]
+RETURN AVERAGEX(
+    FILTER(Applications, Applications[status] = "Hired"),
+    VAR InterviewDays = CALCULATE(MAX(Stages[elapsed_days]), REMOVEFILTERS(Stages[stage]), Stages[stage] = "Interview", Stages[is_closed] = 1)
+    RETURN Applications[days_to_hire] - MIN(DaysRemoved, COALESCE(InterviewDays, 0))
+)
+
+-- Modelled Days Removed
+Modelled Days Removed = [Mean Days to Hire] - [Scenario Mean Days to Hire]

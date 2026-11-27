@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "scenario2",
+  "position": {
+    "x": 940,
+    "y": 20,
+    "z": 0,
+    "width": 280,
+    "height": 180,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Applications"
+                    }
+                  },
+                  "Property": "Modelled Days Removed"
+                }
+              },
+              "queryRef": "Applications.Modelled Days Removed",
+              "nativeQueryRef": "Modelled Days Removed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Modelled Days Removed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+table Quality
+
+	column raw_row
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: raw_row
+
+	column application_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: application_id
+
+	column reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	partition Quality = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(RootFolder & "/quality_issues.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Types = Table.TransformColumnTypes(Nulls, {{"raw_row", Int64.Type}, {"application_id", type text}, {"reason", type text}}, "en-GB")
+			in
+			    Types

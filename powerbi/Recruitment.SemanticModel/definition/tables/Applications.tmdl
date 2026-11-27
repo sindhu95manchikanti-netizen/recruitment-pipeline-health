@@ -1,0 +1,128 @@
+table Applications
+
+	column application_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: application_id
+
+	column vacancy_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vacancy_id
+
+	column source_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_id
+
+	column applied_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: applied_date
+		formatString: dd mmm yyyy
+
+	column application_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: application_month
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column hired_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: hired_date
+		formatString: dd mmm yyyy
+
+	column days_to_hire
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: days_to_hire
+
+	column sourcing_cost_gbp
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sourcing_cost_gbp
+
+	measure 'Applications' =
+		COUNTROWS(Applications)
+		formatString: #,0
+
+	measure 'Hires' =
+		CALCULATE(COUNTROWS(Applications), Applications[status] = "Hired")
+		formatString: #,0
+
+	measure 'Hire Rate' =
+		DIVIDE([Hires], [Applications])
+		formatString: 0.0%
+
+	measure 'Active Applications' =
+		CALCULATE(COUNTROWS(Applications), Applications[status] = "Active")
+		formatString: #,0
+
+	measure 'Mean Days to Hire' =
+		AVERAGE(Applications[days_to_hire])
+		formatString: 0.00
+
+	measure 'Median Days to Hire' =
+		MEDIAN(Applications[days_to_hire])
+		formatString: 0.00
+
+	measure 'Sourcing Cost per Hire' =
+		DIVIDE(SUM(Applications[sourcing_cost_gbp]), [Hires])
+		formatString: 0.00
+
+	measure 'Stage Entrants' =
+		COUNTROWS(Stages)
+		formatString: #,0
+
+	measure 'Completed Stages' =
+		CALCULATE(COUNTROWS(Stages), Stages[is_closed] = 1)
+		formatString: #,0
+
+	measure 'Mean Completed Stage Days' =
+		CALCULATE(AVERAGE(Stages[elapsed_days]), Stages[is_closed] = 1)
+		formatString: 0.00
+
+	measure 'Closed Stage Breach Rate' =
+		DIVIDE(CALCULATE(COUNTROWS(Stages), Stages[is_closed] = 1, Stages[is_breached] = 1), [Completed Stages])
+		formatString: 0.0%
+
+	measure 'Pending Overdue' =
+		CALCULATE(COUNTROWS(Stages), Stages[is_closed] = 0, Stages[is_breached] = 1)
+		formatString: #,0
+
+	measure 'Quarantined Rows' =
+		COUNTROWS(Quality)
+		formatString: #,0
+
+	measure 'Selected Days Removed' =
+		SELECTEDVALUE(Scenario[days_removed], 3)
+		formatString: 0.00
+
+	measure 'Scenario Mean Days to Hire' =
+		VAR DaysRemoved = [Selected Days Removed]
+		RETURN AVERAGEX(
+		    FILTER(Applications, Applications[status] = "Hired"),
+		    VAR InterviewDays = CALCULATE(MAX(Stages[elapsed_days]), REMOVEFILTERS(Stages[stage]), Stages[stage] = "Interview", Stages[is_closed] = 1)
+		    RETURN Applications[days_to_hire] - MIN(DaysRemoved, COALESCE(InterviewDays, 0))
+		)
+		formatString: 0.00
+
+	measure 'Modelled Days Removed' =
+		[Mean Days to Hire] - [Scenario Mean Days to Hire]
+		formatString: 0.00
+
+	partition Applications = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(RootFolder & "/applications.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Types = Table.TransformColumnTypes(Nulls, {{"application_id", type text}, {"vacancy_id", type text}, {"source_id", type text}, {"applied_date", type date}, {"application_month", type text}, {"status", type text}, {"hired_date", type date}, {"days_to_hire", Int64.Type}, {"sourcing_cost_gbp", Int64.Type}}, "en-GB")
+			in
+			    Types

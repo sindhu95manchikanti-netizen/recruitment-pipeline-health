@@ -1,0 +1,13 @@
+# Verification status
+
+## Executed
+
+Python 3.12 core pipeline ran against seed 73 and snapshot 2026-10-31. SQLite schema and all 12 analyses executed. Seventeen automated tests passed, covering reconciliation, foreign keys, dates, stage continuity, hire lifecycle, pending state, funnel, breach boundaries, scenario bounds and Power BI table references. All Power BI JSON/project files parse and visuals fit page bounds. The Jupyter walkthrough has captured executed outputs.
+
+## Pending or limited
+
+Power BI Desktop is not installed in the authoring environment. The supplied PBIP/PBIR/TMDL is an editable source draft. Microsoft JSON-schema validation, TMDL parsing, M refresh, DAX engine evaluation and Desktop rendering have not been performed. No PBIX or genuine Power BI screenshot is supplied.
+
+Browser UI verification, if performed, is recorded in `browser_review.md`. Static HTML/source checks are not the same as browser interaction testing. Automated GitHub Actions have been configured but have not run on GitHub until the repository is published.
+
+No GitHub repository or account is created by this package. No LinkedIn changes are made by this package. Synthetic figures are not employment achievements. The project is AI-assisted and should be understood and personalised before being represented in an interview.

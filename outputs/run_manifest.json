@@ -1,0 +1,16 @@
+{
+  "snapshot": "2026-10-31",
+  "seed": 73,
+  "raw_rows": 2434,
+  "accepted_rows": 2400,
+  "rejected_rows": 34,
+  "stage_events": 4678,
+  "kpis": {
+    "applications": 2400,
+    "hires": 567,
+    "hire_rate_pct": 23.63,
+    "avg_days_to_hire": 20.02,
+    "active_applications": 265,
+    "sourcing_cost_per_hire_gbp": 84.96
+  }
+}

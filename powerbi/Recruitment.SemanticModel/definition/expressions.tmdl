@@ -1,0 +1,1 @@
+expression RootFolder = "C:\portfolio\recruitment-pipeline-health\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
